@@ -111,7 +111,7 @@ button { font: inherit; cursor: pointer; }
     position: relative;
     isolation: isolate;
     grid-column: span 8;
-    background: radial-gradient(circle at 100% 10%, #4166fa, transparebt 50%), #142a9e;
+    background: radial-gradient(circle at 100% 10%, #4166fa, transparent 50%), #142a9e;
 }
 
 .bento-hero > div { position: relative;}
@@ -132,7 +132,7 @@ button { font: inherit; cursor: pointer; }
     inset: 8% -8% auto auto;
     width: 42%;
     aspect-ratio: 1;
-    border-radius: clamp(12px, 3vw, 32px), solid #b1c4ff66;
+    border: clamp(12px, 3vw, 32px) solid #b1c4ff66;
     border-radius: 42%;
     box-shadow: inset 0 0 2rem #00166d99, 0 0 3rem #7495ff77;
     mask-image: linear-gradient(115deg,transparent 15%, #000 85%);
