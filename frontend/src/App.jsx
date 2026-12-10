@@ -24,29 +24,29 @@ function Layout() {
 }
 
 function ProjectCard({ project }) {
-  const casePath = `/projects/${encodeURIComponent(project.id)}`
+  const casePath = `/proyectos/${encodeURIComponent(project.id)}`
   const stack = project.stack ?? []
 
   return (
-    <article className={project.featured ? 'bento-project is bento-feactured' : 'bento-project'} >
-      <Link clasName="bento-cover" data-theme={project.theme} to={casePath} arial-label={`Ver caso de ${project.title}`}>
+    <article className={project.featured ? 'bento-project is-feactured' : 'bento-project'} >
+      <Link className="bento-cover" data-theme={project.theme} to={casePath} aria-label={`Ver caso de ${project.title}`}>
         <span className="bento-art" aria-hidden="true" />
         <span className="bento-open">Ver caso</span>
       </Link>
 
-      <div clasName="bento-body">
-        {project.category && <p className="bento-categopry">{project.category}</p>}
+      <div className="bento-body">
+        {project.category && <p className="bento-category">{project.category}</p>}
         <h3>{project.title}</h3>
-        {project.summary && <p clasName="bento-summary">{project.summary}</p>}
+        {project.summary && <p className="bento-summary">{project.summary}</p>}
 
         {stack.length > 0 && (
-          <ul classNme="bento-chips" arial-label="tecnologías">
+          <ul className="bento-chips" aria-label="tecnologías">
             {stack.map((tool) => <li key={tool}>{tool}</li>)}
           </ul>
         )}
 
         {project.repoUrl && (
-          <a className="bento-repo" href={project.repoUrl} target="_blank" rel="noopener noreferrer" arial-label={`Github de ${project.title}`}>Github</a>
+          <a className="bento-repo" href={project.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Github de ${project.title}`}>Github</a>
         )}
       </div>
     </article>
@@ -76,7 +76,7 @@ function Catalog() {
 
         <aside className="bento-stack" aria-labelledby="stack-title">
           <h2 id="stack-title">Tecnologías</h2>
-          <ul className="!bento-chips">
+          <ul className="bento-chips">
             <li>Javascript</li>
             <li>HTML</li>
             <li>React</li>
