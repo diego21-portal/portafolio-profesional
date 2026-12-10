@@ -28,7 +28,7 @@ function ProjectCard({ project }) {
   const stack = project.stack ?? []
 
   return (
-    <article className={project.featured ? 'bento-project is-feactured' : 'bento-project'} >
+    <article className={project.featured ? 'bento-project is-featured' : 'bento-project'} >
       <Link className="bento-cover" data-theme={project.theme} to={casePath} aria-label={`Ver caso de ${project.title}`}>
         <span className="bento-art" aria-hidden="true" />
         <span className="bento-open">Ver caso</span>
@@ -69,7 +69,7 @@ function Catalog() {
           <div>
             <p>Diego Alesandro Portal</p>
             <h1>Desarrollador Full Stack</h1>
-            <p>Contruyo proyectos desde el frontend hasta el backend.</p>
+            <p>Construyo proyectos desde el frontend hasta el backend.</p>
             <a href="#proyectos">Explorar proyectos</a>
           </div>
         </header>
