@@ -4,11 +4,27 @@ import {
   isRouteErrorResponse, useLoaderData, useNavigation, useRouteError,
 } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
+import { profile } from './profile.js'
 
 async function readJson(path, signal) {
   const response = await fetch(path, { signal })
   if (!response.ok) throw response
   return response.json()
+}
+
+function Contact() {
+  return (
+    <section className="card profile-contact" id="contacto" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Contacto</h2>
+        <p>Si tienes una oportunidad de desarrollo o una propuesta de colaboración, puesdes escribirme.</p>
+      </div>
+      <div className="profile-links">
+        <a className="profile-email" href={`mailto:${profile.email}`}>Escribime pro correo.</a>
+        <a href={profile.github}>Ver perfil de GitHub.</a>
+      </div>
+    </section>
+  )
 }
 
 function Layout() {
@@ -18,6 +34,7 @@ function Layout() {
     <main className="site">
       {navigation.state === 'loading' && <p role="status">Cargando página…</p>}
       <Outlet />
+      <Contact/>
       <ScrollRestoration />
     </main>
   )
@@ -30,7 +47,11 @@ function ProjectCard({ project }) {
   return (
     <article className={project.featured ? 'bento-project is-featured' : 'bento-project'} >
       <Link className="bento-cover" data-theme={project.theme} to={casePath} aria-label={`Ver caso de ${project.title}`}>
-        <span className="bento-art" aria-hidden="true" />
+        {project.cover ? (
+          <img className="bento-image" src={project.cover} alt=""/>
+        ) : (
+          <span className="bento-art" aria-hidden="true"/>
+        )}
         <span className="bento-open">Ver caso</span>
       </Link>
 
@@ -67,10 +88,13 @@ function Catalog() {
         <header className="bento-hero">
           <span className="bento-orbit" aria-hidden="true" />
           <div>
-            <p>Diego Alesandro Portal</p>
-            <h1>Desarrollador Full Stack</h1>
+            <p>{profile.name}</p>
+            <h1>{profile.role}</h1>
             <p>Construyo proyectos desde el frontend hasta el backend.</p>
-            <a href="#proyectos">Explorar proyectos</a>
+            <div clasName="hero-actions">
+              <a href="#proyectos">Explorar proyectos</a>
+              <a href="#contacto">Contacto</a>
+            </div>
           </div>
         </header>
 
@@ -139,7 +163,14 @@ function Project() {
       <p className="category">{project.category}{project.example && ' · Ejemplo'}</p>
       <h1 ref={heading} tabIndex={-1}>{project.title}</h1>
       <p>{project.summary}</p>
-      {project.cover && <img src={project.cover} alt={project.coverAlt ?? ''} />}
+      {project.cover && (
+        <img
+          src={project.cover}
+          alt={project.coverAlt ?? ''}
+          width={project.coverWidth}
+          height={project.coverHeight}
+        />
+      )}
 
       {sections.map(([title, text]) => (
         <section key={title}>
@@ -151,6 +182,7 @@ function Project() {
       <p><strong>Tecnologías.</strong> {project.stack.join(' · ')}</p>
       <div className="links">
         {project.demoUrl && <a href={project.demoUrl}>Abrir demo</a>}
+        {project.verificationUrl && (<a href={project.verificationUrl}>Cómo probar la demo local</a>)}
         {project.repoUrl && <a href={project.repoUrl}>Ver repositorio</a>}
       </div>
     </article>

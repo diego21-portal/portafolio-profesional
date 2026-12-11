@@ -243,3 +243,62 @@ button { font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .bento-art { transition: none; }
 }
+
+.bento-hero h1 {
+  text-wrap: balance;
+}
+
+.bento-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.bento-cover:focus-visible .bento-open {
+  outline: 3px solid #142a9e;
+  outline-offset: 3px;
+}
+
+.hero-actions,
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.hero-actions a,
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.profile-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+  scroll-margin-top: 1rem;
+  background: #e3ebff;
+}
+
+.profile-contact h2 {
+  margin: 0;
+}
+
+.profile-contact p {
+  max-width: 43ch;
+  margin: .45rem 0 0;
+}
+
+.profile-mail {
+  padding: .5rem .9rem;
+  border-radius: .7rem;
+  background: #1741bf;
+  color: white;
+}
