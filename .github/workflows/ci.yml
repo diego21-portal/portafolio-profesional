@@ -1,0 +1,44 @@
+name: Verificar portafolio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Instalar dependencias del backend
+        run: npm --prefix backend ci
+
+      - name: Probar el backend
+        run: npm --prefix backend test
+
+      - name: Instalar dependencias del frontend
+        run: npm --prefix frontend ci
+
+      - name: Revisar el frontend
+        run: npm --prefix frontend run lint
+
+      - name: Compilar el frontend
+        run: npm --prefix frontend run build
