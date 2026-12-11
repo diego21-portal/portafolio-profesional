@@ -1,6 +1,6 @@
 # Portafolio profesional de Diego Alessandro Portal
 
-Portafolio Full Stack con React, Vite y Express. La portada reúne AgroNexus, VINUM, Turnos y Reservas y AutoMarket PRO en una cuadrícula Bento. Cada ficha explica el problema, mi aporte, una decisión técnica y cómo comprobar el resultado.
+Portafolio Full Stack con React, Vite y Express. La portada reúne AgroNexus, AdoptMe API, Pagila Retail Analytics, VINUM, Turnos y Reservas y AutoMarket PRO en una cuadrícula Bento responsive con filtros por categoría y casos de estudio. Cada ficha explica el problema, mi aporte, una decisión técnica y cómo comprobar el resultado.
 
 ## Requisitos
 

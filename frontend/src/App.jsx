@@ -17,11 +17,11 @@ function Contact() {
     <section className="card profile-contact" id="contacto" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">Contacto</h2>
-        <p>Si tienes una oportunidad de desarrollo o una propuesta de colaboración, puesdes escribirme.</p>
+        <p>Si tenés una oportunidad de desarrollo o una propuesta de colaboración, escribime.</p>
       </div>
       <div className="profile-links">
-        <a className="profile-email" href={`mailto:${profile.email}`}>Escribime pro correo.</a>
-        <a href={profile.github}>Ver perfil de GitHub.</a>
+        <a className="profile-email" href={`mailto:${profile.email}`}>Escribime por correo</a>
+        <a href={profile.github}>Ver perfil de GitHub</a>
       </div>
     </section>
   )
@@ -48,11 +48,17 @@ function ProjectCard({ project }) {
     <article className={project.featured ? 'bento-project is-featured' : 'bento-project'} >
       <Link className="bento-cover" data-theme={project.theme} to={casePath} aria-label={`Ver caso de ${project.title}`}>
         {project.cover ? (
-          <img className="bento-image" src={project.cover} alt=""/>
+          <img className="bento-image" src={project.cover} alt="" width={project.coverWidth} height={project.coverHeight} decoding="async" />
         ) : (
-          <span className="bento-art" aria-hidden="true"/>
+          <div className="bento-art" aria-hidden="true">
+            <span className="art-label">{project.visualLabel ?? project.category}</span>
+            <div className="art-flow">
+              {(project.visualSteps ?? stack.slice(0, 3)).map((step) => <span key={step}>{step}</span>)}
+            </div>
+            <span className="art-caption">ESQUEMA CONCEPTUAL</span>
+          </div>
         )}
-        <span className="bento-open">Ver caso</span>
+        {project.cover && <span className="bento-open">Captura del proyecto</span>}
       </Link>
 
       <div className="bento-body">
@@ -66,9 +72,12 @@ function ProjectCard({ project }) {
           </ul>
         )}
 
-        {project.repoUrl && (
-          <a className="bento-repo" href={project.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Github de ${project.title}`}>Github</a>
-        )}
+        <div className="bento-actions">
+          <Link className="case-link" to={casePath}>Ver caso de estudio <span aria-hidden="true">→</span></Link>
+          {project.repoUrl && (
+            <a className="bento-repo" href={project.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub de ${project.title}`}>GitHub ↗</a>
+          )}
+        </div>
       </div>
     </article>
   )
@@ -88,10 +97,10 @@ function Catalog() {
         <header className="bento-hero">
           <span className="bento-orbit" aria-hidden="true" />
           <div>
-            <p>{profile.name}</p>
+            <p className="hero-name">{profile.name}</p>
             <h1>{profile.role}</h1>
-            <p>Construyo proyectos desde el frontend hasta el backend.</p>
-            <div clasName="hero-actions">
+            <p>Desarrollo aplicaciones web, APIs y soluciones de datos, con foco en arquitectura, calidad y despliegue.</p>
+            <div className="hero-actions">
               <a href="#proyectos">Explorar proyectos</a>
               <a href="#contacto">Contacto</a>
             </div>
@@ -101,21 +110,20 @@ function Catalog() {
         <aside className="bento-stack" aria-labelledby="stack-title">
           <h2 id="stack-title">Tecnologías</h2>
           <ul className="bento-chips">
-            <li>Javascript</li>
-            <li>HTML</li>
-            <li>React</li>
-            <li>Node js</li>
-            <li>Express</li>
-            <li>CSS Grid</li>
-            <li>Git</li>
-            <li>Docker</li>
-            <li>Base de datos SQL</li>
+            {['JavaScript', 'TypeScript', 'React', 'Node.js', 'Express', 'Python', 'Django', 'PostgreSQL', 'MongoDB', 'Docker', 'Git'].map((tool) => <li key={tool}>{tool}</li>)}
           </ul>
         </aside>
       </div>
 
       <section id="proyectos" aria-labelledby="projects-title">
-        <h2 id="projects-title">Proyectos</h2>
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">PORTAFOLIO</p>
+            <h2 id="projects-title">Proyectos seleccionados</h2>
+            <p>Casos de estudio, decisiones técnicas y código fuente.</p>
+          </div>
+          <span className="project-count">{visible.length} de {projects.length} proyectos</span>
+        </div>
         <div className="filters" role="group" aria-label="Filtrar por categoría">
           {['Todos', ...categories].map((category) => (
             <button
@@ -147,7 +155,7 @@ function Project() {
   const heading = useRef(null)
 
   useEffect(() => {
-    heading.current.focus({ preventScroll: true })
+    heading.current?.focus({ preventScroll: true })
   }, [project.id])
 
   const sections = [
@@ -179,10 +187,19 @@ function Project() {
         </section>
       ))}
 
-      <p><strong>Tecnologías.</strong> {project.stack.join(' · ')}</p>
+      {project.highlights?.length > 0 && (
+        <section>
+          <h2>Aspectos destacados</h2>
+          <ul className="highlights">{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+        </section>
+      )}
+      <section>
+        <h2>Tecnologías</h2>
+        <ul className="bento-chips">{project.stack.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+      </section>
       <div className="links">
         {project.demoUrl && <a href={project.demoUrl}>Abrir demo</a>}
-        {project.verificationUrl && (<a href={project.verificationUrl}>Cómo probar la demo local</a>)}
+        {project.verificationUrl && (<a href={project.verificationUrl}>Cómo verificar el proyecto</a>)}
         {project.repoUrl && <a href={project.repoUrl}>Ver repositorio</a>}
       </div>
     </article>

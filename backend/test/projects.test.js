@@ -73,3 +73,13 @@ test('un ID desconocido devuelve 404 en JSON', async () => {
   assert.match(response.headers.get('content-type'), /^application\/json\b/)
   assert.deepEqual(await response.json(), { message: 'No existe ese proyecto.' })
 })
+
+test('incluye AdoptMe y Pagila con casos de estudio y enlaces de verificación', () => {
+  for (const id of ['adoptme', 'pagila']) {
+    const project = portfolioProjects.find((item) => item.id === id)
+    assert.ok(project, id)
+    assert.ok(project.highlights.length >= 3, id)
+    assert.equal(new URL(project.verificationUrl).origin, 'https://github.com')
+    assert.equal(project.visualSteps.length, 3)
+  }
+})

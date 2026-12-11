@@ -19,10 +19,78 @@ export const portfolioProjects = [
     verificationUrl: 'https://github.com/diego21-portal/agronexus#probar-la-demo',
   },
   {
+    "id": "adoptme",
+    "title": "AdoptMe API",
+    "category": "Backend",
+    "theme": "emerald",
+    "visualLabel": "REST API",
+    "visualSteps": [
+      "HTTP",
+      "Service",
+      "MongoDB"
+    ],
+    "summary": "API REST de adopción de mascotas con control de concurrencia, pruebas automatizadas y ejecución reproducible mediante contenedores.",
+    "problem": "Registrar adopciones sin que dos solicitudes simultáneas asignen la misma mascota y reducir inconsistencias ante fallos parciales.",
+    "contribution": "Implementé rutas, controladores, servicios y repositorios con Mongoose; incorporé pruebas funcionales, documentación OpenAPI, Docker y GitHub Actions.",
+    "decision": "Separé las reglas de negocio de la persistencia e inyecté repositorios en memoria para las pruebas. El reclamo atómico de la mascota detecta conflictos y las operaciones compensatorias intentan revertir cambios parciales.",
+    "result": "El repositorio documenta tres endpoints de adopciones, casos de concurrencia y fallos, y comandos para ejecutar lint, cobertura, smoke tests y Docker Compose.",
+    "stack": [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mocha",
+      "Supertest",
+      "Docker",
+      "OpenAPI"
+    ],
+    "highlights": [
+      "Tres endpoints REST de adopciones",
+      "Repositorios inyectables, fakes y mocks",
+      "Cobertura mínima configurada: 95 % en líneas y 90 % en ramas",
+      "Docker multi-stage y CI/CD"
+    ],
+    "repoUrl": "https://github.com/diego21-portal/adoptme-final-backend",
+    "verificationUrl": "https://github.com/diego21-portal/adoptme-final-backend#tests-funcionales"
+  },
+  {
+    "id": "pagila",
+    "title": "Pagila Retail Analytics",
+    "category": "Datos y SQL",
+    "theme": "violet",
+    "visualLabel": "SQL / ANALYTICS",
+    "visualSteps": [
+      "Pagila",
+      "SQL",
+      "Reportes"
+    ],
+    "summary": "Ingeniería de datos en PostgreSQL para analizar cobros, gastos, clientes y películas de una cadena multisucursal.",
+    "problem": "Comparar sucursales por mes, identificar clientes y películas relevantes y controlar el acceso a los datos según el rol y la sucursal.",
+    "contribution": "Extendí el conjunto de datos de ejemplo Pagila con datos de negocio reproducibles, consultas analíticas, vistas materializadas, roles, políticas RLS, auditoría y pruebas SQL.",
+    "decision": "Combiné roles de grupo con seguridad por fila, auditoría mediante triggers y particiones mensuales. Las vistas normales y materializadas permiten comparar resultados y tiempos con una metodología reproducible.",
+    "result": "La demo documenta 16 filas mensuales calculadas a partir de 16.049 pagos y 80 gastos históricos. Incluye pruebas de permisos y scripts para medir consultas, refrescos y poda de particiones.",
+    "stack": [
+      "PostgreSQL",
+      "SQL",
+      "PL/pgSQL",
+      "Docker",
+      "Python"
+    ],
+    "highlights": [
+      "Datos históricos de 2022 basados en Pagila",
+      "Reportes mensuales y rankings",
+      "Row-Level Security y auditoría transaccional",
+      "Benchmarks de vistas materializadas"
+    ],
+    "repoUrl": "https://github.com/diego21-portal/pagila-retail-analytics",
+    "verificationUrl": "https://github.com/diego21-portal/pagila-retail-analytics#ejecutar-con-docker"
+  },
+  {
     id: 'vinum',
     title: 'VINUM',
     category: 'Frontend',
     theme: 'ice',
+    visualLabel: 'E-COMMERCE',
+    visualSteps: ['Catálogo', 'Carrito', 'Orden'],
     summary: 'Tienda de vinos con carrito y órdenes en Firebase.',
     problem: 'Mantener el stock actualizado al confirmar una compra.',
     contribution: 'Catálogo, carrito y flujo de compra en React.',
@@ -36,6 +104,8 @@ export const portfolioProjects = [
     title: 'Turnos y Reservas',
     category: 'Backend',
     theme: 'ink',
+    visualLabel: 'REAL-TIME API',
+    visualSteps: ['Servicios', 'Reserva', 'Socket.IO'],
     summary: 'API REST con validación, consultas y actualizaciones en tiempo real.',
     problem: 'Administrar reservas relacionadas con servicios.',
     contribution: 'API con filtros, paginación y una vista de servicios en tiempo real.',
@@ -49,6 +119,8 @@ export const portfolioProjects = [
     title: 'AutoMarket PRO',
     category: 'Frontend',
     theme: 'silver',
+    visualLabel: 'WEB CATALOG',
+    visualSteps: ['Catálogo', 'Ficha', 'Carrito'],
     summary: 'Catálogo de vehículos con fichas y carrito simulado.',
     problem: 'Guiar a quien visita el catálogo hasta la ficha de un vehículo.',
     contribution: 'Páginas de inicio, tienda y detalle con interacciones en JavaScript.',
